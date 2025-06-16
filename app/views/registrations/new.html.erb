@@ -1,0 +1,43 @@
+
+<div class="mx-auto w-full md:w-2/3">
+  <%= render "shared/alerts" %>
+
+  <h1 class="text-4xl font-bold">Register</h1>
+
+  <%= form_with model: @form, url: registrations_path, scope: :registration,
+    class: "contents", html: {novalidate: true} do |form| %>
+    <% errors = form.object.errors %>
+
+    <div class="grid gap-1 my-5">
+      <%= form.label :email_address, class: "text-sm font-semibold" %>
+      <%=
+        form.email_field :email_address, required: true,
+          class: "daisy-input max-sm:w-full",
+          autofocus: true, autocomplete: "username",
+          placeholder: "Enter your email address"
+      %>
+      <%= tag.p(errors.messages_for(:email_address).to_sentence,
+        class: "mt-1 text-sm text-daisy-error") if errors[:email_address].any? %>
+    </div>
+
+    <div class="hidden gap-1 my-5 gridX">
+      <%#= form.label :password, class: "text-sm font-semibold" %>
+      <%#=
+        form.password_field :password, required: true,
+          autocomplete: "new-password",
+          placeholder: "Enter a password",
+          maxlength: 72, class: "daisy-input max-sm:w-full"
+      %>
+      <%#= tag.p(errors.messages_for(:password).to_sentence,
+        class: "mt-1 text-sm text-daisy-error") if errors[:password].any? %>
+    </div>
+
+    <div class="col-span-6 sm:flex sm:gap-4 sm:items-center">
+      <div class="inline">
+        <%= form.submit "Register",
+          data: {turbo_submits_with: "Register…"},
+          class: "daisy-btn daisy-btn-primary max-sm:w-full" %>
+      </div>
+    </div
+  <% end %>
+<div>

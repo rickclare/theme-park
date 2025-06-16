@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "scripts": {
+    "deps:update": "bun x --bun npm-check-updates@latest --interactive --root --format=group --packageManager=bun --install=always"
+  },
+  "devDependencies": {
+    "prettier": "^3.5.3",
+    "prettier-plugin-tailwindcss": "^0.6.11",
+    "prettier-plugin-toml": "^2.0.5"
+  },
+  "dependencies": {
+    "daisyui": "^5.0.35"
+  }
+}
