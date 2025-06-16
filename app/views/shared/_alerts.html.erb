@@ -1,0 +1,7 @@
+<% if alert = flash[:alert] %>
+  <p class="mb-5 daisy-alert daisy-alert-error" id="alert"><%= alert %></p>
+<% end %>
+
+<% if notice = flash[:notice] %>
+  <p class="mb-5 daisy-alert daisy-alert-info" id="notice"><%= notice %></p>
+<% end %>

@@ -1,0 +1,40 @@
+<div class="mx-auto w-full md:w-2/3">
+  <%= render "shared/alerts" %>
+
+  <h1 class="text-4xl font-bold">Sign in</h1>
+
+  <%= form_with url: session_path, class: "contents" do |form| %>
+    <div class="my-5">
+      <%=
+        form.email_field :email_address, required: true,
+          class: "daisy-input daisy-validator max-sm:w-full",
+          autofocus: true, autocomplete: "username",
+          placeholder: "Enter your email address",
+          value: @email_address
+      %>
+      <p class="hidden daisy-validator-hint">must be valid email-address</p>
+    </div>
+
+    <div class="my-5">
+      <%=
+        form.password_field :password, required: true,
+          autocomplete: "current-password",
+          placeholder: "Enter your password",
+          maxlength: 72, class: "daisy-input daisy-validator max-sm:w-full",
+          value: @password
+      %>
+      <p class="hidden daisy-validator-hint">can’t be blank</p>
+    </div>
+
+    <div class="col-span-6 sm:flex sm:gap-4 sm:items-center">
+      <div class="inline">
+        <%= form.submit "Sign in", class: "daisy-btn daisy-btn-primary max-sm:w-full" %>
+      </div>
+
+      <div class="mt-4 text-sm sm:mt-0">
+        <%= link_to "Forgot password?", new_password_path,
+          class: "underline hover:no-underline text-daisy-primary" %>
+      </div>
+    </div>
+  <% end %>
+</div>

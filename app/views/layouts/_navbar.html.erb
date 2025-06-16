@@ -1,0 +1,15 @@
+ <nav class="daisy-navbar">
+   <ul class="flex relative z-10 gap-2 items-center w-full font-semibold daisy-menu daisy-menu-horizontal daisy-navbar-start">
+     <% if authenticated_user? %>
+       <%= tag.li Current.user.email_address, class: "font-semibold" %>
+       <%= tag.li link_to "Log out", session_path, "data-turbo-method": "delete" %>
+     <% else %>
+       <%= tag.li link_to("Register", new_registration_path) %>
+       <%= tag.li link_to("Log in ", new_session_path) %>
+     <% end %>
+   </ul>
+
+   <div class="daisy-navbar-end">
+     <%= inline_svg_tag "creators-of.svg", role: "presentation", extra_class: "mr-3 w-36" %>
+   </div>
+ </nav>

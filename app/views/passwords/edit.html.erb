@@ -1,0 +1,25 @@
+<div class="mx-auto w-full md:w-2/3">
+  <%= render "shared/alerts" %>
+
+  <h1 class="text-4xl font-bold">Update your password</h1>
+
+  <%= form_with url: password_path(@token), method: :put, class: "contents" do |form| %>
+    <div class="my-5">
+      <%= form.password_field :password, required: true, autocomplete: "new-password",
+        placeholder: "Enter new password", maxlength: 72,
+        class: "daisy-input daisy-validator max-sm:w-full" %>
+      <p class="hidden daisy-validator-hint">can’t be blank</p>
+    </div>
+
+    <div class="my-5">
+      <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password",
+        placeholder: "Repeat new password", maxlength: 72,
+        class: "daisy-input daisy-validator max-sm:w-full" %>
+      <p class="hidden daisy-validator-hint">can’t be blank</p>
+    </div>
+
+    <div class="inline">
+      <%= form.submit "Save", class: "daisy-btn daisy-btn-primary max-sm:w-full" %>
+    </div>
+  <% end %>
+</div>

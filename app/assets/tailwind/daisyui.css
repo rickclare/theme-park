@@ -1,0 +1,60 @@
+@plugin "daisyui" {
+  prefix: "daisy-";
+  include: alert, button, input, menu, navbar, select, validator;
+}
+
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  --depth: 0;
+  --color-primary: var(--theme-color-primary);
+  --color-secondary: rgb(231, 241, 244);
+  --color-secondary-content: rgb(16, 107, 132);
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  default: false;
+  prefersdark: true;
+  color-scheme: dark;
+  --depth: 0;
+  --color-primary: var(--theme-color-primary);
+  --color-secondary: rgb(10, 65, 80);
+  --color-secondary-content: rgb(182, 213, 221);
+}
+
+@theme {
+  /* Default font */
+  --default-font-family:
+    "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  --theme-color-primary: rgb(16, 107, 132);
+
+  --color-daisy-primary: var(--color-primary);
+  --color-daisy-primary-content: var(--color-primary-content);
+  --color-daisy-secondary: var(--color-secondary);
+  --color-daisy-secondary-content: var(--color-secondary-content);
+  --color-daisy-accent: var(--color-accent);
+  --color-daisy-accent-content: var(--color-accent-content);
+  --color-daisy-neutral: var(--color-neutral);
+  --color-daisy-neutral-content: var(--color-neutral-content);
+  --color-daisy-base-100: var(--color-base-100);
+  --color-daisy-base-200: var(--color-base-200);
+  --color-daisy-base-300: var(--color-base-300);
+  --color-daisy-base-content: var(--color-base-content);
+  --color-daisy-info: var(--color-info);
+  --color-daisy-info-content: var(--color-info-content);
+  --color-daisy-success: var(--color-success);
+  --color-daisy-success-content: var(--color-success-content);
+  --color-daisy-warning: var(--color-warning);
+  --color-daisy-warning-content: var(--color-warning-content);
+  --color-daisy-error: var(--color-error);
+  --color-daisy-error-content: var(--color-error-content);
+}
+
+@layer utilities {
+  .daisy-input {
+    @apply pointer-coarse:text-base max-sm:text-base;
+  }
+}

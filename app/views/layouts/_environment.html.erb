@@ -1,0 +1,20 @@
+<%=
+  tag.div(
+    aria: {hidden: "true", disabled: "true"},
+    onclick: "this.classList.add('hidden')",
+    class: [
+      !Rails.env.development? && "hidden",
+      "cursor-pointer bg-[orange] p-1 text-center text-xs text-[white]",
+      "z-50 fixed bottom-0 right-0 w-screen md:w-auto md:rounded-tl-lg"
+    ]
+ ) do
+%>
+  <%= Rails.env.capitalize %>
+
+  <span class="sm:hidden">[xs]</span>
+  <span class="hidden sm:max-md:inline">[sm]</span>
+  <span class="hidden md:max-lg:inline">[md]</span>
+  <span class="hidden lg:max-xl:inline">[lg]</span>
+  <span class="hidden xl:max-2xl:inline">[xl]</span>
+  <span class="hidden 2xl:inline">[2xl]</span>
+<% end %>

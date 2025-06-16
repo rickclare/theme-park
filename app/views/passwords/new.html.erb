@@ -1,0 +1,18 @@
+<div class="mx-auto w-full md:w-2/3">
+  <%= render "shared/alerts" %>
+
+  <h1 class="text-4xl font-bold">Forgot your password?</h1>
+
+  <%= form_with url: passwords_path, class: "contents" do |form| %>
+    <div class="my-5">
+      <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username",
+        placeholder: "Enter your email address", value: params[:email_address],
+        class: "daisy-input daisy-validator max-sm:w-full" %>
+      <p class="hidden daisy-validator-hint">must be valid email-address</p>
+    </div>
+
+    <div class="inline">
+      <%= form.submit "Email reset instructions", class: "daisy-btn daisy-btn-primary max-sm:w-full" %>
+    </div>
+  <% end %>
+</div>
